@@ -7,6 +7,11 @@ description = "Provides wrappers to deserialize and serialize clap Command using
 repository = "https://github.com/aobatact/clap-serde"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+exclude = ["clap-serde-env"]
+
+[workspace]
+members = ["clap-serde-env"]
+
 [package.metadata.docs.rs]
 features = ["docsrs"]
 

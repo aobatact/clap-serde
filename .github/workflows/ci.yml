@@ -42,6 +42,8 @@ jobs:
             flags: --no-default-features --features snake-case-key,help,yaml,env,color,override-arg
           - name: docsrs
             flags: --features docsrs
+          - name: clap-serde-env
+            flags: -p clap-serde-env
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -58,3 +60,4 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --features docsrs -- -D warnings
+      - run: cargo clippy -p clap-serde-env --all-targets -- -D warnings
